@@ -1,0 +1,59 @@
+<%- include('partials/header') %>
+
+<section class="hero">
+  <p class="eyebrow">Insert coin to continue</p>
+  <h1>Player Two<br>Feedback</h1>
+  <p class="hero-sub">I'm making two games. Play them, break them, then tell me what you think.</p>
+  <div class="hero-actions">
+    <% if (user) { %>
+      <a href="/posts/new" class="btn">Write feedback</a>
+      <a href="/my-posts" class="btn btn-ghost">My posts</a>
+    <% } else { %>
+      <a href="/register" class="btn">Join to post</a>
+      <a href="/login" class="btn btn-ghost">Log in</a>
+    <% } %>
+  </div>
+</section>
+
+<section class="game-grid">
+  <% games.forEach(game => { %>
+    <article class="game-card theme-<%= game.accent %>">
+      <div class="game-card-art" aria-hidden="true">
+        <% if (game.slug === 'foobaw') { %>
+          <span class="art-icon">&#127944;</span><span class="art-notes">&#9834; &#9835; &#9834;</span>
+        <% } else { %>
+          <span class="art-parts"><i></i><i></i><i></i><i></i><i></i></span>
+        <% } %>
+      </div>
+      <div class="game-card-body">
+        <p class="genre"><%= game.genre %></p>
+        <h2><%= game.title %></h2>
+        <p class="tagline"><%= game.tagline %></p>
+        <div class="game-stats">
+          <span><strong><%= game.post_count %></strong> posts</span>
+          <span><strong><%= game.avg_rating || '-' %></strong> avg rating</span>
+        </div>
+        <a href="/games/<%= game.slug %>" class="btn btn-block">Read feedback</a>
+      </div>
+    </article>
+  <% }) %>
+</section>
+
+<section class="panel">
+  <h2 class="section-title">Latest feedback</h2>
+  <% if (recent.length === 0) { %>
+    <p class="muted">No feedback yet. Be the first!</p>
+  <% } else { %>
+    <ul class="recent-list">
+      <% recent.forEach(p => { %>
+        <li>
+          <a href="/games/<%= p.slug %>#post-<%= p.id %>"><%= p.title %></a>
+          <span class="muted">on <%= p.game_title %> by <%= p.display_name %></span>
+          <%- include('partials/stars', { rating: p.rating }) %>
+        </li>
+      <% }) %>
+    </ul>
+  <% } %>
+</section>
+
+<%- include('partials/footer') %>

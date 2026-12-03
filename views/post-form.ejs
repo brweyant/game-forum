@@ -1,0 +1,52 @@
+<%- include('partials/header') %>
+
+<% const editing = mode === 'edit'; %>
+<section class="panel form-card">
+  <h1 class="page-title"><%= editing ? 'Edit feedback' : 'New feedback' %></h1>
+  <p class="muted">Posting as <strong><%= user.displayName %></strong></p>
+  <% if (typeof error !== 'undefined' && error) { %><p class="form-error"><%= error %></p><% } %>
+
+  <form action="<%= editing ? `/posts/${post.id}/edit` : '/posts' %>" method="POST" class="form" id="post-form">
+    <label>Game
+      <select name="game_id" required>
+        <option value="">Choose a game...</option>
+        <% games.forEach(g => { %>
+          <option value="<%= g.id %>" <%= Number(post.game_id) === g.id ? 'selected' : '' %>><%= g.title %></option>
+        <% }) %>
+      </select>
+    </label>
+
+    <label>Title
+      <input type="text" name="title" value="<%= post.title || '' %>" maxlength="120" required>
+    </label>
+
+    <fieldset class="rating-input">
+      <legend>Rating</legend>
+      <div class="star-pick">
+        <% for (let i = 5; i >= 1; i--) { %>
+          <input type="radio" id="star<%= i %>" name="rating" value="<%= i %>" <%= Number(post.rating) === i ? 'checked' : '' %>>
+          <label for="star<%= i %>" title="<%= i %> star<%= i > 1 ? 's' : '' %>">&#9733;</label>
+        <% } %>
+      </div>
+    </fieldset>
+
+    <label>Your feedback
+      <textarea name="body" rows="7" minlength="10" maxlength="5000" required><%= post.body || '' %></textarea>
+      <small class="char-count" data-max="5000"></small>
+    </label>
+
+    <div class="form-actions">
+      <button type="submit" class="btn"><%= editing ? 'Save changes' : 'Post feedback' %></button>
+      <a href="<%= editing ? '/my-posts' : '/' %>" class="btn btn-ghost">Cancel</a>
+    </div>
+  </form>
+
+  <% if (editing) { %>
+    <form action="/posts/<%= post.id %>/delete" method="POST" class="delete-form danger-zone">
+      <p>Want to remove this post entirely?</p>
+      <button type="submit" class="btn btn-danger">Delete post</button>
+    </form>
+  <% } %>
+</section>
+
+<%- include('partials/footer') %>

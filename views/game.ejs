@@ -1,0 +1,45 @@
+<%- include('partials/header') %>
+
+<section class="game-hero theme-<%= game.accent %>">
+  <p class="genre"><%= game.genre %></p>
+  <h1><%= game.title %></h1>
+  <p class="tagline"><%= game.tagline %></p>
+  <p class="game-desc"><%= game.description %></p>
+</section>
+
+<div class="section-head">
+  <h2 class="section-title">Player feedback (<%= posts.length %>)</h2>
+  <% if (user) { %>
+    <a href="/posts/new?game=<%= game.slug %>" class="btn">+ Add feedback</a>
+  <% } else { %>
+    <a href="/login" class="btn btn-ghost">Log in to post</a>
+  <% } %>
+</div>
+
+<% if (posts.length === 0) { %>
+  <div class="empty panel">
+    <p>No one has posted about <%= game.title %> yet.</p>
+  </div>
+<% } %>
+
+<div class="post-list">
+  <% posts.forEach(post => { %>
+    <article class="post" id="post-<%= post.id %>">
+      <header class="post-head">
+        <h3><%= post.title %></h3>
+        <%- include('partials/stars', { rating: post.rating }) %>
+      </header>
+      <p class="post-body"><%= post.body %></p>
+      <footer class="post-meta">
+        <span>by <strong><%= post.display_name %></strong></span>
+        <span><%= new Date(post.created_at).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' }) %></span>
+        <% if (post.updated_at - post.created_at > 1000) { %><span class="tag">edited</span><% } %>
+        <% if (user && user.id === post.user_id) { %>
+          <a href="/posts/<%= post.id %>/edit" class="mini-link">Edit</a>
+        <% } %>
+      </footer>
+    </article>
+  <% }) %>
+</div>
+
+<%- include('partials/footer') %>

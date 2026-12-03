@@ -1,0 +1,39 @@
+<%- include('partials/header') %>
+
+<div class="section-head">
+  <h1 class="page-title"><%= user.displayName %>'s posts</h1>
+  <a href="/posts/new" class="btn">+ New feedback</a>
+</div>
+
+<% if (posts.length === 0) { %>
+  <div class="empty panel">
+    <p>You haven't posted any feedback yet.</p>
+    <a href="/posts/new" class="btn">Write your first post</a>
+  </div>
+<% } else { %>
+  <div class="table-wrap panel">
+    <table class="manage-table">
+      <thead>
+        <tr><th>Title</th><th>Game</th><th>Rating</th><th>Posted</th><th class="right">Actions</th></tr>
+      </thead>
+      <tbody>
+        <% posts.forEach(p => { %>
+          <tr>
+            <td data-label="Title"><a href="/games/<%= p.slug %>#post-<%= p.id %>"><%= p.title %></a></td>
+            <td data-label="Game"><%= p.game_title %></td>
+            <td data-label="Rating"><%- include('partials/stars', { rating: p.rating }) %></td>
+            <td data-label="Posted"><%= new Date(p.created_at).toLocaleDateString('en-US', { month: 'short', day: 'numeric' }) %></td>
+            <td class="right actions">
+              <a href="/posts/<%= p.id %>/edit" class="btn btn-small btn-ghost">Edit</a>
+              <form action="/posts/<%= p.id %>/delete" method="POST" class="inline-form delete-form">
+                <button type="submit" class="btn btn-small btn-danger">Delete</button>
+              </form>
+            </td>
+          </tr>
+        <% }) %>
+      </tbody>
+    </table>
+  </div>
+<% } %>
+
+<%- include('partials/footer') %>

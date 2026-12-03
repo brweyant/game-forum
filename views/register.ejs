@@ -1,0 +1,27 @@
+<%- include('partials/header') %>
+
+<section class="auth-card panel">
+  <h1 class="page-title">Sign up</h1>
+  <% if (typeof error !== 'undefined' && error) { %><p class="form-error"><%= error %></p><% } %>
+  <form action="/register" method="POST" class="form" id="register-form" novalidate>
+    <label>Username
+      <input type="text" name="username" value="<%= form.username || '' %>" pattern="[A-Za-z0-9_]{3,30}" autocomplete="username" required>
+      <small>3&ndash;30 letters, numbers or underscores. Used to log in.</small>
+    </label>
+    <label>Display name
+      <input type="text" name="display_name" value="<%= form.display_name || '' %>" maxlength="50" required>
+      <small>Shown on your posts and in the menu bar.</small>
+    </label>
+    <label>Password
+      <input type="password" name="password" minlength="6" autocomplete="new-password" required>
+    </label>
+    <label>Confirm password
+      <input type="password" name="confirm" minlength="6" autocomplete="new-password" required>
+      <small class="match-hint" aria-live="polite"></small>
+    </label>
+    <button type="submit" class="btn btn-block">Create account</button>
+  </form>
+  <p class="muted center">Already have an account? <a href="/login">Log in</a></p>
+</section>
+
+<%- include('partials/footer') %>

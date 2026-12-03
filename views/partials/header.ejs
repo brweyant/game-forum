@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title><%= title %> | Player Two Feedback</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Rubik:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a href="/" class="logo">P2<span>FEEDBACK</span></a>
+
+      <button class="nav-toggle" aria-label="Open menu" aria-expanded="false">&#9776;</button>
+
+      <nav class="main-nav">
+        <a href="/" class="<%= currentPath === '/' ? 'active' : '' %>">Home</a>
+        <a href="/games/foobaw" class="<%= currentPath === '/games/foobaw' ? 'active' : '' %>">FOOBAW!!</a>
+        <a href="/games/gunstruction" class="<%= currentPath === '/games/gunstruction' ? 'active' : '' %>">Gunstruction</a>
+        <a href="/about" class="<%= currentPath === '/about' ? 'active' : '' %>">About</a>
+
+        <% if (user) { %>
+          <%# These links only appear when logged in %>
+          <a href="/posts/new" class="<%= currentPath === '/posts/new' ? 'active' : '' %>">New Post</a>
+          <a href="/my-posts" class="<%= currentPath === '/my-posts' ? 'active' : '' %>">My Posts</a>
+          <span class="user-chip" title="Logged in as @<%= user.username %>">&#9654; <%= user.displayName %></span>
+          <form action="/logout" method="POST" class="inline-form">
+            <button type="submit" class="link-btn logout">Log out</button>
+          </form>
+        <% } else { %>
+          <a href="/login" class="<%= currentPath === '/login' ? 'active' : '' %>">Log in</a>
+          <a href="/register" class="btn btn-small">Sign up</a>
+        <% } %>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <% if (flash) { %>
+      <div class="flash flash-<%= flash.type %>" role="status">
+        <span><%= flash.message %></span>
+        <button class="flash-close" aria-label="Dismiss">&times;</button>
+      </div>
+    <% } %>
